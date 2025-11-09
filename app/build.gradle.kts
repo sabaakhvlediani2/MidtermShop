@@ -5,9 +5,7 @@ plugins {
 
 android {
     namespace = "com.example.midtermshop"
-    compileSdk {
-        version = release(36)
-    }
+    compileSdk = 36  // FIXED: Changed from compileSdk { version = release(36) }
 
     defaultConfig {
         applicationId = "com.example.midtermshop"

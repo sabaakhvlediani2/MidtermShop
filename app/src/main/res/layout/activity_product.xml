@@ -1,64 +1,97 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/scroll_product_root"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="#F5F5F5"
+    android:fillViewport="true"
     tools:context=".ProductActivity">
 
     <LinearLayout
         android:orientation="vertical"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content">
+        android:layout_height="wrap_content"
+        android:padding="16dp">
 
         <!-- Top Bar with Search and Cart Icon -->
-        <RelativeLayout
+        <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="70dp"
-            android:background="#FFFFFF"
-            android:padding="16dp">
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:layout_marginBottom="16dp">
 
             <!-- Search Bar -->
-            <EditText
-                android:id="@+id/etSearch"
-                android:layout_width="match_parent"
+            <androidx.cardview.widget.CardView
+                android:layout_width="0dp"
                 android:layout_height="48dp"
-                android:layout_alignParentStart="true"
+                android:layout_weight="1"
                 android:layout_marginEnd="12dp"
-                android:layout_toStartOf="@id/btnCart"
-                android:background="@android:drawable/edit_text"
-                android:drawableStart="@android:drawable/ic_menu_search"
-                android:drawablePadding="8dp"
-                android:hint="search"
-                android:paddingStart="16dp"
-                android:paddingEnd="16dp"
-                android:textColorHint="#CCCCCC"
-                android:textSize="14sp" />
+                app:cardCornerRadius="8dp"
+                app:cardElevation="2dp"
+                app:cardBackgroundColor="#FFFFFF">
 
-            <!-- Cart Button (Orange) -->
-            <Button
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:paddingStart="16dp"
+                    android:paddingEnd="16dp">
+
+                    <ImageView
+                        android:layout_width="20dp"
+                        android:layout_height="20dp"
+                        android:src="@android:drawable/ic_menu_search"
+                        app:tint="#9E9E9E"
+                        android:contentDescription="search icon" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="12dp"
+                        android:text="search"
+                        android:textColor="#BDBDBD"
+                        android:textSize="14sp" />
+
+                </LinearLayout>
+
+            </androidx.cardview.widget.CardView>
+
+            <!-- Cart Button -->
+            <androidx.cardview.widget.CardView
                 android:id="@+id/btnCart"
                 android:layout_width="48dp"
                 android:layout_height="48dp"
-                android:layout_alignParentEnd="true"
-                android:background="#FF9800"
-                android:text="🛒"
-                android:textSize="20sp" />
+                app:cardCornerRadius="8dp"
+                app:cardElevation="2dp"
+                app:cardBackgroundColor="#FF9800">
 
-        </RelativeLayout>
+                <ImageView
+                    android:layout_width="28dp"
+                    android:layout_height="28dp"
+                    android:layout_gravity="center"
+                    android:src="@android:drawable/ic_menu_add"
+                    app:tint="#FFFFFF"
+                    android:contentDescription="cart icon" />
+
+            </androidx.cardview.widget.CardView>
+
+        </LinearLayout>
 
         <!-- Product Image with Rounded Corners -->
         <androidx.cardview.widget.CardView
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_margin="16dp"
-            android:elevation="4dp"
-            android:radius="12dp">
+            android:layout_height="240dp"
+            android:layout_marginBottom="12dp"
+            app:cardCornerRadius="12dp"
+            app:cardElevation="2dp">
 
             <ImageView
                 android:id="@+id/ivProductImage"
-                android:layout_width="378dp"
+                android:layout_width="match_parent"
                 android:layout_height="match_parent"
                 android:contentDescription="Product image"
                 android:scaleType="centerCrop"
@@ -68,23 +101,23 @@
 
         <!-- Badge Container -->
         <LinearLayout
-            android:layout_width="match_parent"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:orientation="horizontal"
-            android:paddingHorizontal="16dp"
             android:layout_marginBottom="12dp">
 
             <!-- Official Store Badge -->
             <TextView
                 android:id="@+id/tvOfficialStore"
                 android:text="offical store"
-                android:textSize="12sp"
+                android:textSize="11sp"
                 android:textColor="#FFFFFF"
                 android:background="#FF9800"
-                android:paddingHorizontal="16dp"
-                android:paddingVertical="6dp"
+                android:paddingStart="12dp"
+                android:paddingEnd="12dp"
+                android:paddingTop="6dp"
+                android:paddingBottom="6dp"
                 android:layout_marginEnd="8dp"
-                android:gravity="center"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"/>
 
@@ -92,12 +125,13 @@
             <TextView
                 android:id="@+id/tvFreeDelivery"
                 android:text="free delivery"
-                android:textSize="12sp"
+                android:textSize="11sp"
                 android:textColor="#FFFFFF"
                 android:background="#2196F3"
-                android:paddingHorizontal="16dp"
-                android:paddingVertical="6dp"
-                android:gravity="center"
+                android:paddingStart="12dp"
+                android:paddingEnd="12dp"
+                android:paddingTop="6dp"
+                android:paddingBottom="6dp"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"/>
 
@@ -108,36 +142,35 @@
             android:id="@+id/tvProductDescription"
             android:text="Discusses The Factors That Make A Logo Successful By Analyzing The Research, Brainstorming, Sketching, And Stylistic Experiments That Led To Its Development"
             android:textSize="13sp"
-            android:textColor="#666666"
-            android:lineSpacingExtra="2dp"
-            android:paddingHorizontal="16dp"
-            android:layout_marginBottom="16dp"
+            android:textColor="#424242"
+            android:lineSpacingExtra="3dp"
+            android:layout_marginBottom="12dp"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"/>
 
         <!-- Price Container -->
         <LinearLayout
-            android:layout_width="match_parent"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:orientation="horizontal"
-            android:paddingHorizontal="16dp"
+            android:gravity="center_vertical"
             android:layout_marginBottom="16dp">
 
             <TextView
                 android:id="@+id/tvPrice"
                 android:text="120$"
-                android:textSize="24sp"
+                android:textSize="20sp"
                 android:textStyle="bold"
                 android:textColor="#000000"
-                android:layout_marginEnd="16dp"
+                android:layout_marginEnd="12dp"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"/>
 
             <TextView
                 android:id="@+id/tvOldPrice"
                 android:text="149$"
-                android:textSize="18sp"
-                android:textColor="#999999"
+                android:textSize="16sp"
+                android:textColor="#9E9E9E"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"/>
 
@@ -147,13 +180,13 @@
         <TextView
             android:id="@+id/tvOffersTitle"
             android:text="Offers"
-            android:textSize="16sp"
-            android:textColor="#FFFFFF"
+            android:textSize="14sp"
+            android:textColor="#000000"
             android:textStyle="bold"
-            android:background="#FFB74D"
-            android:paddingHorizontal="16dp"
-            android:paddingVertical="12dp"
-            android:layout_marginHorizontal="16dp"
+            android:background="#FFE082"
+            android:paddingStart="16dp"
+            android:paddingTop="12dp"
+            android:paddingBottom="12dp"
             android:layout_marginBottom="8dp"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"/>
@@ -163,51 +196,116 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:paddingHorizontal="16dp"
+            android:background="#FFFFFF"
+            android:padding="4dp"
             android:layout_marginBottom="16dp">
 
             <!-- Various Installment Options -->
-            <TextView
-                android:id="@+id/tvInstallmentOption1"
-                android:text="❮   Various Installment Options"
-                android:textSize="14sp"
-                android:textColor="#000000"
-                android:paddingVertical="12dp"
-                android:drawablePadding="8dp"
+            <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"/>
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:paddingStart="12dp"
+                android:paddingEnd="12dp"
+                android:paddingTop="14dp"
+                android:paddingBottom="14dp">
+
+                <ImageView
+                    android:layout_width="16dp"
+                    android:layout_height="16dp"
+                    android:src="@android:drawable/ic_menu_more"
+                    android:rotation="270"
+                    app:tint="#424242"
+                    android:contentDescription="chevron" />
+
+                <TextView
+                    android:id="@+id/tvInstallmentOption1"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_marginStart="12dp"
+                    android:text="Various Installment Options"
+                    android:textColor="#424242"
+                    android:textSize="13sp" />
+
+            </LinearLayout>
 
             <View
                 android:layout_width="match_parent"
                 android:layout_height="1dp"
-                android:background="#E0E0E0"/>
+                android:background="#E0E0E0"
+                android:layout_marginStart="12dp"
+                android:layout_marginEnd="12dp"/>
 
             <!-- Monthly Installment -->
-            <TextView
-                android:id="@+id/tvInstallmentOption2"
-                android:text="❮   Monthly Installment"
-                android:textSize="14sp"
-                android:textColor="#000000"
-                android:paddingVertical="12dp"
-                android:drawablePadding="8dp"
+            <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"/>
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:paddingStart="12dp"
+                android:paddingEnd="12dp"
+                android:paddingTop="14dp"
+                android:paddingBottom="14dp">
+
+                <ImageView
+                    android:layout_width="16dp"
+                    android:layout_height="16dp"
+                    android:src="@android:drawable/ic_menu_more"
+                    android:rotation="270"
+                    app:tint="#424242"
+                    android:contentDescription="chevron" />
+
+                <TextView
+                    android:id="@+id/tvInstallmentOption2"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_marginStart="12dp"
+                    android:text="Monthly Installment"
+                    android:textColor="#424242"
+                    android:textSize="13sp" />
+
+            </LinearLayout>
 
             <View
                 android:layout_width="match_parent"
                 android:layout_height="1dp"
-                android:background="#E0E0E0"/>
+                android:background="#E0E0E0"
+                android:layout_marginStart="12dp"
+                android:layout_marginEnd="12dp"/>
 
             <!-- Jumia Birthday -->
-            <TextView
-                android:id="@+id/tvInstallmentOption3"
-                android:text="❮   Jumia Birthday"
-                android:textSize="14sp"
-                android:textColor="#000000"
-                android:paddingVertical="12dp"
-                android:drawablePadding="8dp"
+            <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"/>
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:paddingStart="12dp"
+                android:paddingEnd="12dp"
+                android:paddingTop="14dp"
+                android:paddingBottom="14dp">
+
+                <ImageView
+                    android:layout_width="16dp"
+                    android:layout_height="16dp"
+                    android:src="@android:drawable/ic_menu_more"
+                    android:rotation="270"
+                    app:tint="#424242"
+                    android:contentDescription="chevron" />
+
+                <TextView
+                    android:id="@+id/tvInstallmentOption3"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_marginStart="12dp"
+                    android:text="Jumia Birthday"
+                    android:textColor="#424242"
+                    android:textSize="13sp" />
+
+            </LinearLayout>
 
         </LinearLayout>
 
@@ -216,7 +314,6 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="horizontal"
-            android:padding="16dp"
             android:gravity="center_vertical">
 
             <!-- Add to Cart Button -->
@@ -224,35 +321,54 @@
                 android:id="@+id/btnAddToCart"
                 android:text="Add To Cart"
                 android:textColor="#FFFFFF"
-                android:textSize="16sp"
+                android:textSize="15sp"
                 android:textStyle="bold"
                 android:textAllCaps="false"
                 android:layout_width="0dp"
                 android:layout_weight="1"
                 android:layout_height="56dp"
                 android:layout_marginEnd="8dp"
-                android:backgroundTint="#FF9800"/>
+                android:backgroundTint="#FF9800"
+                android:stateListAnimator="@null"/>
 
             <!-- Call Button -->
-            <Button
+            <androidx.cardview.widget.CardView
                 android:id="@+id/btnCall"
                 android:layout_width="56dp"
                 android:layout_height="56dp"
                 android:layout_marginEnd="8dp"
-                android:text="📞"
-                android:textSize="20sp"
-                android:backgroundTint="#FFFFFF"
-                android:background="@android:drawable/dialog_frame"/>
+                app:cardCornerRadius="8dp"
+                app:cardElevation="2dp"
+                app:cardBackgroundColor="#FFFFFF">
+
+                <ImageView
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:layout_gravity="center"
+                    android:src="@android:drawable/stat_sys_phone_call"
+                    app:tint="#FF9800"
+                    android:contentDescription="phone" />
+
+            </androidx.cardview.widget.CardView>
 
             <!-- Home Button -->
-            <Button
+            <androidx.cardview.widget.CardView
                 android:id="@+id/btnHome"
                 android:layout_width="56dp"
                 android:layout_height="56dp"
-                android:text="🏠"
-                android:textSize="20sp"
-                android:backgroundTint="#FFFFFF"
-                android:background="@android:drawable/dialog_frame"/>
+                app:cardCornerRadius="8dp"
+                app:cardElevation="2dp"
+                app:cardBackgroundColor="#FFFFFF">
+
+                <ImageView
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:layout_gravity="center"
+                    android:src="@android:drawable/ic_dialog_email"
+                    app:tint="#FF9800"
+                    android:contentDescription="message" />
+
+            </androidx.cardview.widget.CardView>
 
         </LinearLayout>
 

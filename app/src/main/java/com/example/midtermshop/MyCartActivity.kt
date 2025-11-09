@@ -4,6 +4,7 @@ import android.content.Intent
 import android.os.Bundle
 import android.widget.Button
 import android.widget.ImageButton
+import android.widget.ImageView
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
 
@@ -15,11 +16,11 @@ class MyCartActivity : AppCompatActivity() {
     private lateinit var tvQuantity: TextView
     private lateinit var tvCartPrice: TextView
     private lateinit var tvTotal: TextView
-    private lateinit var btnPlus: Button
-    private lateinit var btnMinus: Button
+    private lateinit var btnPlus: TextView  // Changed from Button to TextView
+    private lateinit var btnMinus: TextView // Changed from Button to TextView
     private lateinit var btnPlaceOrder: Button
     private lateinit var btnBack: ImageButton
-    private lateinit var btnDelete: ImageButton
+    private lateinit var btnDelete: ImageView // Changed from ImageButton to ImageView
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -62,7 +63,6 @@ class MyCartActivity : AppCompatActivity() {
 
         // Delete button - Remove item (or go back)
         btnDelete.setOnClickListener {
-
             finish()
         }
 
@@ -76,10 +76,13 @@ class MyCartActivity : AppCompatActivity() {
     private fun updateDisplay() {
         val total = pricePerItem * quantity
 
+        // Update price display
         tvCartPrice.text = "$pricePerItem$"
 
+        // Update quantity
         tvQuantity.text = quantity.toString()
 
+        // Update total
         tvTotal.text = "$total $"
     }
 }

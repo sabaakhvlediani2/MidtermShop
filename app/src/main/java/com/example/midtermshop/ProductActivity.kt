@@ -5,6 +5,7 @@ import android.os.Bundle
 import android.widget.Button
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
+import androidx.cardview.widget.CardView
 
 class ProductActivity : AppCompatActivity() {
 
@@ -13,9 +14,9 @@ class ProductActivity : AppCompatActivity() {
         setContentView(R.layout.activity_product)
 
         val btnAddToCart: Button = findViewById(R.id.btnAddToCart)
-        val btnCart: Button = findViewById(R.id.btnCart)
-        val btnCall: Button = findViewById(R.id.btnCall)
-        val btnHome: Button = findViewById(R.id.btnHome)
+        val btnCart: CardView = findViewById(R.id.btnCart)  // Changed from Button to CardView
+        val btnCall: CardView = findViewById(R.id.btnCall)  // Changed from Button to CardView
+        val btnHome: CardView = findViewById(R.id.btnHome)  // Changed from Button to CardView
         val tvPrice: TextView = findViewById(R.id.tvPrice)
 
         // Product price
@@ -39,11 +40,12 @@ class ProductActivity : AppCompatActivity() {
 
         // Call button
         btnCall.setOnClickListener {
+            // TODO: Add call functionality
         }
 
         // Home button
         btnHome.setOnClickListener {
-            val intent = Intent(this, MainActivity::class.java)
+            val intent = Intent(this, CartActivity::class.java)  // Changed to CartActivity (launcher)
             intent.flags = Intent.FLAG_ACTIVITY_CLEAR_TOP
             startActivity(intent)
         }
